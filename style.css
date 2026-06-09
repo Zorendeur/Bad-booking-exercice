@@ -321,6 +321,12 @@ legend {
     border-radius: 50px;
     box-shadow: 2px 2px 0 0 var(--border-color);
 }
+@keyframes annoyingPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); box-shadow: 0 0 15px 5px var(--primary-orange); }
+    100% { transform: scale(1); }
+}
+
 .submit-btn {
     background: var(--primary-orange);
     color: white;
@@ -334,6 +340,7 @@ legend {
     transition: all 0.2s;
     display: inline-block;
     width: 100%;
+    animation: annoyingPulse 0.8s infinite;
 }
 .submit-btn:hover {
     transform: translate(-2px, -2px);
@@ -519,4 +526,88 @@ button.acc-trigger {
         margin: 20px;
     }
 
+}
+
+
+
+
+
+
+
+
+
+.table-section-responsive {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.responsive-table {
+    width: 80%;
+}
+
+
+@media (max-width: 768px) {
+
+    .responsive-table {
+    width: 90%;
+    }
+
+    caption {
+    text-align: center;
+    margin-left: 60px;
+    }
+
+
+    .responsive-table, 
+    .responsive-table thead, 
+    .responsive-table tbody, 
+    .responsive-table th, 
+    .responsive-table td, 
+    .responsive-table tr { 
+        display: block; 
+    }
+    
+
+    .responsive-table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    .responsive-table th {
+        border-radius: var(--radius);
+    }
+    
+
+    .responsive-table tr {
+        margin-bottom: 20px;
+        padding: 10px;
+        background: #fdfdfd;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    
+
+    .responsive-table td {
+        position: relative;
+        padding-left: 50%; 
+        text-align: right;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .responsive-table td:last-child {
+        border-bottom: none;
+    }
+    
+
+    .responsive-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: 45%;
+        text-align: left;
+        font-weight: bold;
+        color: #444;
+    }
 }
